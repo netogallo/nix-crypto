@@ -1,7 +1,7 @@
 { pkgs, ... }:
 let
-  nix-main = pkgs.nixVersions.nix_2_31;
-  nix-components = pkgs.nixVersions.nixComponents_2_31;
+  nix-main = pkgs.nixVersions.nix_2_34;
+  nix-components = pkgs.nixVersions.nixComponents_2_34;
   nix-crypto-deps = with nix-components; with pkgs; [
     nix-store
     nix-expr

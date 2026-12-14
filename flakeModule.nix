@@ -132,7 +132,7 @@ in
               nix-fetchers
               boost
               cargo
-              nixVersions.nix_2_31
+              nixVersions.nix_2_34
               tinyxxd
             ]
           ;

@@ -93,7 +93,7 @@ static void primop_openssl_public_key_pem(EvalState& state, const PosIdx pos, Va
         auto pem = primops->opensslPublicKeyPem(
             std::move(openssl_get_private_key_identity(state, pos, *args[0]))
         );
-        result.mkString(pem);
+        result.mkString(pem, state.mem);
     } catch (rust::Error& e) {
         state.error<EvalError>(e.what())
             .atPos(pos)
@@ -340,7 +340,7 @@ static void primop_openssl_x509_pem(EvalState& state, const PosIdx pos, Value** 
         auto pem = primops->opensslX509Pem(
             toX509Params(state, pos, *args[0])
         );
-        result.mkString(pem);
+        result.mkString(pem, state.mem);
     } catch(rust::Error& e) {
         state.error<EvalError>(e.what())
             .atPos(pos)
@@ -354,7 +354,7 @@ static void primop_openssl_export_decryptable_pkey(EvalState& state, const PosId
             openssl_get_symmetric_key_identity(state, pos, *args[0]),
             openssl_get_private_key_identity(state, pos, *args[1])
         );
-        result.mkString(pem);
+        result.mkString(pem, state.mem);
     } catch(rust::Error& e) {
         state.error<EvalError>(e.what())
             .atPos(pos)
@@ -391,7 +391,7 @@ void primop_openssl(EvalState& state, const PosIdx, Value**, Value& result) {
         .args = {},
         .arity = 1,
         .doc = {},
-        .fun = primop_openssl_public_key_pem,
+        .impl = primop_openssl_public_key_pem,
         .experimentalFeature = {},
     });
 
@@ -401,7 +401,7 @@ void primop_openssl(EvalState& state, const PosIdx, Value**, Value& result) {
         .args = {},
         .arity = 1,
         .doc = {},
-        .fun = primop_openssl_x509_pem,
+        .impl = primop_openssl_x509_pem,
         .experimentalFeature = {},
     });
 
@@ -411,7 +411,7 @@ void primop_openssl(EvalState& state, const PosIdx, Value**, Value& result) {
         .args = {},
         .arity = 2,
         .doc = {},
-        .fun = primop_openssl_export_decryptable_pkey,
+        .impl = primop_openssl_export_decryptable_pkey,
         .experimentalFeature = {},
     });
 
@@ -421,7 +421,7 @@ void primop_openssl(EvalState& state, const PosIdx, Value**, Value& result) {
         .args = {},
         .arity = 2,
         .doc = {},
-        .fun = primop_openssl_export_encrypted_pkey_pkey,
+        .impl = primop_openssl_export_encrypted_pkey_pkey,
         .experimentalFeature = {},
     });
 

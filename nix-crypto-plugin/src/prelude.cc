@@ -59,7 +59,8 @@ void toNixAttrs(
             mString.size() == 1
         ) {
             builder.alloc(keyS, pos).mkString(
-                std::string(mString[0].c_str())
+                std::string(mString[0].c_str()),
+                state.mem
             );
         }
         else if(

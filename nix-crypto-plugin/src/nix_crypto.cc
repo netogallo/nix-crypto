@@ -27,7 +27,7 @@ static void primop_age(EvalState& state, const PosIdx, Value **, Value & v) {
         .args = {},
         .arity = 2,
         .doc = {},
-        .fun = primop_add,
+        .impl = primop_add,
         .experimentalFeature = {},
     });
 
@@ -54,7 +54,7 @@ CryptoNixPrimops::CryptoNixPrimops()
         .args = {},
         .arity = 0,
         .doc = {},
-        .fun = primop_crypto,
+        .impl = primop_crypto,
         .experimentalFeature = {},
     })
     , cryptoNixSettings()
